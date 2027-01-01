@@ -1,30 +1,27 @@
+
 import javax.swing.*;
 import java.awt.*;
 
 public class Button extends JButton {
 
-    private Color buttonColor;
+    private final Color buttonColor;
 
     public Button(String text, Color color) {
-
         super(text);
 
         buttonColor = color;
 
-        setFont(new Font("Arial", Font.BOLD, 22));
+        setFont(new Font("Arial", Font.BOLD, 21));
         setForeground(Color.WHITE);
-
         setFocusPainted(false);
         setBorderPainted(false);
         setContentAreaFilled(false);
         setOpaque(false);
-
         setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
     @Override
     protected void paintComponent(Graphics g) {
-
         Graphics2D g2 = (Graphics2D) g.create();
 
         g2.setRenderingHint(
@@ -46,16 +43,16 @@ public class Button extends JButton {
                 2, 2,
                 getWidth() - 4,
                 getHeight() - 4,
-                22, 22
+                24, 24
         );
 
-        g2.setColor(new Color(255, 255, 255, 65));
+        g2.setColor(new Color(255, 255, 255, 75));
 
         g2.drawRoundRect(
                 2, 2,
                 getWidth() - 5,
                 getHeight() - 5,
-                22, 22
+                24, 24
         );
 
         g2.dispose();
